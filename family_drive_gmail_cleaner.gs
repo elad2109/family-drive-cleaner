@@ -337,11 +337,14 @@ function RUN_02_quarantineDuplicates() {
       const prevParents = (meta.parents || []).join(',');
       if (prevParents === qId) continue;
 
-      Drive.Files.update({}, item.fileId, null, {
+      const updateOpts = {
         addParents: qId,
-        removeParents: prevParents || undefined,
         fields: 'id, parents'
-      });
+      };
+      if (prevParents) {
+        updateOpts.removeParents = prevParents;
+      }
+      Drive.Files.update({}, item.fileId, null, updateOpts);
 
       dupSheet.getRange(item.rowNum, 1).setValue('הועבר_להסגר');
       logRows.push([new Date().toISOString(), item.name, item.sizeMb, item.fileId, prevParents, 'בהסגר']);
@@ -487,7 +490,7 @@ function TRIGGER_weeklyMaintenanceJob() {
     }
   }
 
-  const email = Session.getActiveUser().getEmail();
+  const email = Session.getActiveUser().getEmail() || Session.getEffectiveUser().getEmail();
   if (!email) return;
 
   const ssUrl = SpreadsheetApp.getActiveSpreadsheet().getUrl();
