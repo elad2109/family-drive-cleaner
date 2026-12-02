@@ -66,19 +66,8 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 18px;
-    }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    .brand { font-weight: 800; font-size: 18px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .btn {
       border: 1px solid var(--border);
       background: var(--surface-soft);
@@ -88,28 +77,11 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
     }
-    .btn:hover { transform: translateY(-1px); }
-    .btn.primary {
-      background: #1d4ed8;
-      color: #ffffff;
-      border-color: #1d4ed8;
-    }
+    .btn.primary { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
 
-    .container {
-      max-width: 960px;
-      margin: 24px auto 48px;
-      padding: 0 16px;
-    }
-
-    .stepper {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-      justify-content: center;
-    }
+    .container { max-width: 960px; margin: 24px auto 48px; padding: 0 16px; }
+    .stepper { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; justify-content: center; }
     .step-pill {
       padding: 6px 13px;
       border-radius: 999px;
@@ -120,11 +92,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .step-pill.active {
-      background: #1d4ed8;
-      color: #ffffff;
-      border-color: #1d4ed8;
-    }
+    .step-pill.active { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
 
     .slide {
       background: var(--surface);
@@ -151,32 +119,25 @@
     .badge.amber { background: var(--amber-soft); color: var(--amber); }
 
     h1, h2 { margin: 0 0 10px; line-height: 1.3; }
-    h1 { font-size: 28px; }
+    h1 { font-size: 27px; }
     h2 { font-size: 22px; }
-    .lead { color: var(--muted); font-size: 16px; margin: 0 0 20px; }
+    .lead { color: var(--muted); font-size: 16px; margin: 0 0 18px; }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-top: 16px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
-      margin-top: 16px;
-    }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-top: 16px; }
     .card {
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
     }
+    .card.safe-card { border-color: var(--green); }
+    .card.warn-card { border-color: var(--amber); }
     .card h3 { margin: 0 0 6px; font-size: 16px; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .card p, .card li { margin: 0; color: var(--muted); font-size: 14px; }
+    .card ul { margin: 8px 0 0; padding-inline-start: 18px; }
+    .card li { margin-bottom: 4px; }
 
-    /* Mockup Browser / Sheet UI */
     .mockup {
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -199,8 +160,19 @@
     .dot.r { background: #ef4444; }
     .dot.y { background: #f59e0b; }
     .dot.g { background: #22c55e; }
-    .mockup-body { padding: 20px; }
+    .mockup-body { padding: 18px; }
 
+    .running-toast {
+      display: inline-block;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber);
+      padding: 5px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
     .fake-btn {
       display: inline-flex;
       align-items: center;
@@ -211,7 +183,6 @@
       font-size: 14px;
       background: #1a73e8;
       color: #ffffff;
-      position: relative;
     }
     .highlight-ring {
       outline: 3px solid #ef4444;
@@ -228,10 +199,7 @@
       font-weight: 700;
       font-size: 13px;
     }
-    .callout.safe {
-      background: var(--green-soft);
-      color: var(--green);
-    }
+    .callout.safe { background: var(--green-soft); color: var(--green); }
 
     .sheet-menu {
       display: flex;
@@ -252,7 +220,7 @@
       border: 2px solid #ef4444;
     }
     .dropdown-list {
-      max-width: 390px;
+      max-width: 430px;
       margin-top: 10px;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -269,36 +237,13 @@
       align-items: center;
     }
     .dropdown-item:last-child { border-bottom: none; }
-    .dropdown-item.focus {
-      background: var(--primary-soft);
-      font-weight: 700;
-      color: var(--primary);
-    }
+    .dropdown-item.focus { background: var(--primary-soft); font-weight: 700; color: var(--primary); }
 
-    .tabs-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
-    }
-    .tab-chip {
-      padding: 5px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-    }
+    .mini-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+    .mini-table th, .mini-table td { border: 1px solid var(--border); padding: 7px 10px; text-align: start; }
+    .mini-table th { background: var(--surface-soft); }
 
-    .nav-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 18px;
-    }
-
+    .nav-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
     details.admin-box {
       margin-top: 24px;
       background: var(--surface);
@@ -306,11 +251,7 @@
       border-radius: 14px;
       padding: 14px 18px;
     }
-    details.admin-box summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--muted);
-    }
+    details.admin-box summary { cursor: pointer; font-weight: 700; color: var(--muted); }
 
     @media print {
       .topbar, .stepper, .nav-footer, .no-print { display: none !important; }
@@ -321,53 +262,58 @@
 </head>
 <body data-mode="single">
   <header class="topbar">
-    <div class="brand">🧹 מדריך ניקוי משפחתי לדרייב ולמייל</div>
+    <div class="brand" data-he="🧹 מדריך ניקוי משפחתי לדרייב ולמייל" data-en="🧹 Safe Drive & Gmail Cleaner Guide">🧹 מדריך ניקוי משפחתי לדרייב ולמייל</div>
     <div class="controls">
-      <button class="btn" id="modeBtn" onclick="toggleViewMode()">👁 הצג הכל בעמוד אחד</button>
-      <button class="btn" id="themeBtn" onclick="toggleTheme()">🌙 מצב לילה</button>
-      <button class="btn primary" onclick="window.print()">🖨️ שמור כקובץ PDF לווטסאפ</button>
+      <button class="btn" id="langBtn" onclick="toggleLang()">🇬🇧 English</button>
+      <button class="btn" id="modeBtn" onclick="toggleViewMode()" data-he="👁 הצג הכל בעמוד אחד" data-en="👁 Show All Steps">👁 הצג הכל בעמוד אחד</button>
+      <button class="btn" id="themeBtn" onclick="toggleTheme()" data-he="🌙 מצב לילה" data-en="🌙 Dark Mode">🌙 מצב לילה</button>
+      <button class="btn primary" onclick="window.print()" data-he="🖨️ שמור כקובץ PDF" data-en="🖨️ Save as PDF">🖨️ שמור כקובץ PDF</button>
     </div>
   </header>
 
   <main class="container">
     <nav class="stepper" id="stepper" aria-label="שלבי המדריך">
-      <button class="step-pill active" onclick="goSlide(0)">פתיחה</button>
-      <button class="step-pill" onclick="goSlide(1)">שלב 1: צור עותק</button>
-      <button class="step-pill" onclick="goSlide(2)">שלב 2: אישור גוגל</button>
-      <button class="step-pill" onclick="goSlide(3)">שלב 3: סריקה</button>
-      <button class="step-pill" onclick="goSlide(4)">שלב 4: בידוד ומייל</button>
-      <button class="step-pill" onclick="goSlide(5)">שלב 5: מחיקה ואוטומציה</button>
+      <button class="step-pill active" onclick="goSlide(0)" data-he="מה בטוח ומה נמחק" data-en="Safety First">מה בטוח ומה נמחק</button>
+      <button class="step-pill" onclick="goSlide(1)" data-he="שלב 1: צור עותק" data-en="Step 1: Make a Copy">שלב 1: צור עותק</button>
+      <button class="step-pill" onclick="goSlide(2)" data-he="שלב 2: אישור גוגל" data-en="Step 2: Allow Access">שלב 2: אישור גוגל</button>
+      <button class="step-pill" onclick="goSlide(3)" data-he="שלב 3: איך רואים שזה עובד" data-en="Step 3: Live Progress">שלב 3: איך רואים שזה עובד</button>
+      <button class="step-pill" onclick="goSlide(4)" data-he="שלב 4: ריכוז כפילויות ומייל" data-en="Step 4: Review & Mail">שלב 4: ריכוז כפילויות ומייל</button>
+      <button class="step-pill" onclick="goSlide(5)" data-he="שלב 5: מחיקה ואוטומציה" data-en="Step 5: Trash & Weekly">שלב 5: מחיקה ואוטומציה</button>
     </nav>
 
     <!-- Slide 0 -->
     <section class="slide active">
-      <span class="badge green">אפס פחד למחוק זיכרונות</span>
-      <h1>ניקוי כפילויות ורעש במייל ב5 דקות, בלי לגעת בקוד</h1>
-      <p class="lead">
-        הכלי הזה רץ ישירות בתוך גיליון Google Sheets פרטי משלכם. אף אחד אחר במשפחה לא רואה את הקבצים שלכם, ושום תמונה או קובץ חשוב לא נמחק בלי אישור מפורש שלכם.
+      <span class="badge green" data-he="אפס פחד למחוק זיכרונות" data-en="Zero Risk to Memories">אפס פחד למחוק זיכרונות</span>
+      <h1 data-he="במה הכלי נוגע, ובמה הוא לא נוגע לעולם" data-en="What Gets Cleaned vs. What Is Never Touched">במה הכלי נוגע, ובמה הוא לא נוגע לעולם</h1>
+      <p class="lead" data-he="כל אחד מריץ עותק פרטי אצלו בחשבון הגוגל. אף אחד אחר לא רואה את הקבצים שלכם, והתפריט מזהה אוטומטית עברית או אנגלית." data-en="Everyone runs a private copy in their own Google account. Nobody else sees your files, and the menu auto-detects English or Hebrew.">
+        כל אחד מריץ עותק פרטי אצלו בחשבון הגוגל. אף אחד אחר לא רואה את הקבצים שלכם, והתפריט מזהה אוטומטית עברית או אנגלית.
       </p>
-      <div class="grid-3">
-        <div class="card">
-          <h3>🔒 פרטיות מלאה</h3>
-          <p>כל אחד יוצר עותק אישי בחשבון הגוגל שלו. הקבצים והמיילים נשארים רק אצלכם.</p>
+      <div class="grid-2">
+        <div class="card safe-card">
+          <h3 data-he="🛡️ אף פעם לא נמחק ולא משתנה" data-en="🛡️ Never Touched or Deleted">🛡️ אף פעם לא נמחק ולא משתנה</h3>
+          <ul>
+            <li data-he="העותק המקורי של כל תמונה, סרטון ומסמך בדרייב" data-en="The original copy of every photo, video, and document">העותק המקורי של כל תמונה, סרטון ומסמך בדרייב</li>
+            <li data-he="מיילים אישיים, מיילים שסומנו בכוכב, וכל מייל מחצי השנה האחרונה" data-en="Personal emails, starred emails, and anything under 6 months old">מיילים אישיים, מיילים שסומנו בכוכב, וכל מייל מחצי השנה האחרונה</li>
+            <li data-he="קבצים שאחרים שיתפו איתכם (הכלי סורק רק קבצים שלכם)" data-en="Files shared with you by others (scans owned files only)">קבצים שאחרים שיתפו איתכם (הכלי סורק רק קבצים שלכם)</li>
+          </ul>
         </div>
-        <div class="card">
-          <h3>🛡️ קודם מבודדים</h3>
-          <p>הכלי מזהה רק קבצים זהים לחלוטין (כפילויות) ומעביר עותק אחד לתיקיית הסגר לבדיקה.</p>
-        </div>
-        <div class="card">
-          <h3>♻️ רשת ביטחון של 30 יום</h3>
-          <p>גם כשמאשרים מחיקה, הקבצים והמיילים עוברים קודם לאשפה ונשמרים שם 30 יום.</p>
+        <div class="card warn-card">
+          <h3 data-he="🧹 מה כן מסודר ומפנה מקום" data-en="🧹 What Gets Organized & Cleaned">🧹 מה כן מסודר ומפנה מקום</h3>
+          <ul>
+            <li data-he="רק עותק שני זהה ב100% לאותו קובץ (עובר קודם לתיקיית בדיקה, לא נמחק)" data-en="Only 100% identical duplicate copies (moved to a review folder first)">רק עותק שני זהה ב100% לאותו קובץ (עובר קודם לתיקיית בדיקה, לא נמחק)</li>
+            <li data-he="רק מבצעים, התראות רשתות חברתיות וקודי אימות חד פעמיים מעל חצי שנה" data-en="Only old promos, social notifications, and OTP codes older than 6 months">רק מבצעים, התראות רשתות חברתיות וקודי אימות חד פעמיים מעל חצי שנה</li>
+            <li data-he="גם אחרי אישור מחיקה, הכל נשמר באשפת גוגל עוד 30 יום" data-en="Even after confirming delete, items stay in Google Trash for 30 days">גם אחרי אישור מחיקה, הכל נשמר באשפת גוגל עוד 30 יום</li>
+          </ul>
         </div>
       </div>
     </section>
 
     <!-- Slide 1 -->
     <section class="slide">
-      <span class="badge">שלב 1 מתוך 5</span>
-      <h2>פותחים את הקישור ולוחצים "צור עותק"</h2>
-      <p class="lead">
-        לוחצים על הקישור שאלעד שלח בקבוצה. ייפתח מסך לבן של גוגל שישאל אם ליצור עותק אישי בגוגל דרייב שלכם.
+      <span class="badge" data-he="שלב 1 מתוך 5" data-en="Step 1 of 5">שלב 1 מתוך 5</span>
+      <h2 data-he="פותחים את הקישור ולוחצים צור עותק" data-en="Open the Link and Click Make a Copy">פותחים את הקישור ולוחצים צור עותק</h2>
+      <p class="lead" data-he="לוחצים על קישור התבנית שאלעד שלח. ייפתח מסך לבן של גוגל שישאל אם ליצור עותק אישי בגוגל דרייב שלכם." data-en="Open the clean template link shared with you. Google will ask to create your own private copy in your Drive.">
+        לוחצים על קישור התבנית שאלעד שלח. ייפתח מסך לבן של גוגל שישאל אם ליצור עותק אישי בגוגל דרייב שלכם.
       </p>
       <div class="mockup">
         <div class="mockup-bar">
@@ -375,56 +321,55 @@
           <div class="dots"><span class="dot g"></span><span class="dot y"></span><span class="dot r"></span></div>
         </div>
         <div class="mockup-body" style="text-align: center;">
-          <h3 style="margin-bottom: 6px;">העתקת מסמך</h3>
-          <p style="color: var(--muted); margin-bottom: 18px;">האם ליצור עותק של <strong>"ניקוי משפחתי לדרייב ולמייל"</strong>?</p>
-          <div class="fake-btn highlight-ring">צור עותק (Make a copy)</div>
-          <div><span class="callout">👆 לחצו על הכפתור הכחול הזה</span></div>
+          <h3 style="margin-bottom: 6px;" data-he="העתקת מסמך" data-en="Copy document">העתקת מסמך</h3>
+          <p style="color: var(--muted); margin-bottom: 18px;" data-he="האם ליצור עותק של ניקוי משפחתי לדרייב ולמייל?" data-en="Would you like to make a copy of Drive & Gmail Cleaner?">האם ליצור עותק של ניקוי משפחתי לדרייב ולמייל?</p>
+          <div class="fake-btn highlight-ring" data-he="צור עותק (Make a copy)" data-en="Make a copy">צור עותק (Make a copy)</div>
+          <div><span class="callout" data-he="👆 לחצו על הכפתור הכחול הזה" data-en="👆 Click this blue button">👆 לחצו על הכפתור הכחול הזה</span></div>
         </div>
       </div>
       <div class="card" style="margin-top: 14px;">
-        <p><strong>טיפ:</strong> אחרי שייפתח הגיליון החדש, חכו כ5 שניות עד שיופיע בראש המסך התפריט <strong>"🧹 ניקוי משפחתי"</strong>.</p>
+        <p data-he="אחרי שהגיליון נפתח, תראו מיד את לשונית הפתיחה 🏠 התחל_כאן. חכו 5 שניות עד שיופיע למעלה התפריט 🧹 ניקוי משפחתי." data-en="Once the sheet opens, you will see the 🏠 Start_Here tab. Wait 5 seconds for the 🧹 Drive & Gmail Cleaner menu to appear at the top.">אחרי שהגיליון נפתח, תראו מיד את לשונית הפתיחה 🏠 התחל_כאן. חכו 5 שניות עד שיופיע למעלה התפריט 🧹 ניקוי משפחתי.</p>
       </div>
     </section>
 
     <!-- Slide 2 -->
     <section class="slide">
-      <span class="badge amber">שלב 2 מתוך 5 (חד פעמי, בלי להיבהל)</span>
-      <h2>מסך האזהרה של גוגל: למה הוא מופיע ואיך מאשרים</h2>
-      <p class="lead">
-        בלחיצה הראשונה בתפריט, גוגל תציג אזהרה שנראית קצת מפחידה. זה תקין לגמרי וקורה כי זה כלי פרטי שאלעד כתב למשפחה ולא אפליקציה מחנות גוגל.
+      <span class="badge amber" data-he="שלב 2 מתוך 5 (חד פעמי, בלי להיבהל)" data-en="Step 2 of 5 (One-Time Permission)">שלב 2 מתוך 5 (חד פעמי, בלי להיבהל)</span>
+      <h2 data-he="מסך האזהרה של גוגל: למה הוא מופיע ואיך מאשרים" data-en="Google's Security Prompt: Why It Appears and How to Approve">מסך האזהרה של גוגל: למה הוא מופיע ואיך מאשרים</h2>
+      <p class="lead" data-he="בלחיצה הראשונה בתפריט, גוגל תציג אזהרה. זה תקין לגמרי וקורה רק כי זה כלי פרטי שאלעד כתב למשפחה ולא אפליקציה מחנות גוגל." data-en="On the very first click, Google shows a standard warning because this is a personal Apps Script rather than a public marketplace app.">
+        בלחיצה הראשונה בתפריט, גוגל תציג אזהרה. זה תקין לגמרי וקורה רק כי זה כלי פרטי שאלעד כתב למשפחה ולא אפליקציה מחנות גוגל.
       </p>
       <div class="grid-3">
         <div class="mockup">
-          <div class="mockup-bar"><span>מסך א</span><span>אזהרת גוגל</span></div>
+          <div class="mockup-bar"><span data-he="מסך א" data-en="Screen 1">מסך א</span><span data-he="אזהרת גוגל" data-en="Warning">אזהרת גוגל</span></div>
           <div class="mockup-body">
-            <p style="font-weight: 700; margin-top: 0;">⚠️ גוגל לא אימתה את האפליקציה</p>
-            <p style="font-size: 13px; color: var(--muted);">Google hasn't verified this app</p>
+            <p style="font-weight: 700; margin-top: 0;" data-he="⚠️ גוגל לא אימתה את האפליקציה" data-en="⚠️ Google hasn't verified this app">⚠️ גוגל לא אימתה את האפליקציה</p>
             <div style="margin-top: 14px;">
-              <span style="text-decoration: underline; font-weight: 700; padding: 4px 8px; border-radius: 6px;" class="highlight-ring">מתקדם (Advanced)</span>
+              <span style="text-decoration: underline; font-weight: 700; padding: 4px 8px; border-radius: 6px;" class="highlight-ring" data-he="מתקדם (Advanced)" data-en="Advanced">מתקדם (Advanced)</span>
             </div>
-            <div class="callout">1. לחצו על "מתקדם"</div>
+            <div class="callout" data-he="1. לחצו על מתקדם" data-en="1. Click Advanced">1. לחצו על מתקדם</div>
           </div>
         </div>
 
         <div class="mockup">
-          <div class="mockup-bar"><span>מסך ב</span><span>בחירת מעבר</span></div>
+          <div class="mockup-bar"><span data-he="מסך ב" data-en="Screen 2">מסך ב</span><span data-he="קישור המשך" data-en="Continue Link">קישור המשך</span></div>
           <div class="mockup-body">
-            <p style="font-size: 13px; color: var(--muted); margin-top: 0;">למטה ייפתח קישור נוסף:</p>
+            <p style="font-size: 13px; color: var(--muted); margin-top: 0;" data-he="למטה ייפתח קישור נוסף:" data-en="A link appears at the bottom:">למטה ייפתח קישור נוסף:</p>
             <div style="margin-top: 12px;">
-              <span style="text-decoration: underline; font-weight: 700; font-size: 13px; padding: 4px 8px; border-radius: 6px; display: inline-block;" class="highlight-ring">עבור אל ניקוי משפחתי (לא בטוח)</span>
+              <span style="text-decoration: underline; font-weight: 700; font-size: 13px; padding: 4px 8px; border-radius: 6px; display: inline-block;" class="highlight-ring" data-he="עבור אל ניקוי משפחתי (לא בטוח)" data-en="Go to Drive Cleaner (unsafe)">עבור אל ניקוי משפחתי (לא בטוח)</span>
             </div>
-            <div class="callout">2. לחצו על הקישור הזה</div>
+            <div class="callout" data-he="2. לחצו על הקישור" data-en="2. Click the link">2. לחצו על הקישור</div>
           </div>
         </div>
 
         <div class="mockup">
-          <div class="mockup-bar"><span>מסך ג</span><span>אישור סופי</span></div>
+          <div class="mockup-bar"><span data-he="מסך ג" data-en="Screen 3">מסך ג</span><span data-he="אישור סופי" data-en="Allow">אישור סופי</span></div>
           <div class="mockup-body">
-            <p style="font-size: 13px; color: var(--muted); margin-top: 0;">גוגל תשאל אם לאפשר לגיליון לסרוק את הדרייב והמייל שלכם.</p>
+            <p style="font-size: 13px; color: var(--muted); margin-top: 0;" data-he="מאשרים לגיליון לסרוק רק את החשבון שלכם." data-en="Allows the Sheet to scan your own Drive & Gmail.">מאשרים לגיליון לסרוק רק את החשבון שלכם.</p>
             <div style="margin-top: 14px;">
-              <span class="fake-btn highlight-ring" style="padding: 7px 16px;">אישור (Allow)</span>
+              <span class="fake-btn highlight-ring" style="padding: 7px 16px;" data-he="אישור (Allow)" data-en="Allow">אישור (Allow)</span>
             </div>
-            <div class="callout safe">3. לחצו "אישור" וזהו</div>
+            <div class="callout safe" data-he="3. לחצו אישור וזהו" data-en="3. Click Allow">3. לחצו אישור וזהו</div>
           </div>
         </div>
       </div>
@@ -432,129 +377,123 @@
 
     <!-- Slide 3 -->
     <section class="slide">
-      <span class="badge">שלב 3 מתוך 5 (קריאה בלבד)</span>
-      <h2>מריצים סריקה ראשונה ורואים מה תופס מקום</h2>
-      <p class="lead">
-        השלב הזה לא מזיז ולא מוחק שום קובץ. הוא רק בודק את הדרייב ויוצר לכם טבלה מסודרת.
+      <span class="badge" data-he="שלב 3 מתוך 5 (קריאה בלבד)" data-en="Step 3 of 5 (Read Only)">שלב 3 מתוך 5 (קריאה בלבד)</span>
+      <h2 data-he="מריצים סריקה ורואים בזמן אמת שזה עובד" data-en="Run the Scan and See Live Progress">מריצים סריקה ורואים בזמן אמת שזה עובד</h2>
+      <p class="lead" data-he="לוחצים על שלב 1 בתפריט. השלב הזה לא מוחק ולא מזיז כלום, ומיד תראו 3 סימנים ברורים שהסריקה עובדת:" data-en="Click Step 1 in the menu. Nothing is moved or deleted, and you will see 3 clear signs that it is working:">
+        לוחצים על שלב 1 בתפריט. השלב הזה לא מוחק ולא מזיז כלום, ומיד תראו 3 סימנים ברורים שהסריקה עובדת:
       </p>
       <div class="mockup">
         <div class="mockup-bar">
-          <span>Google Sheets · ניקוי משפחתי לדרייב ולמייל</span>
+          <span>Google Sheets · _סטטוס_ריצה</span>
           <div class="dots"><span class="dot g"></span><span class="dot y"></span><span class="dot r"></span></div>
         </div>
         <div class="sheet-menu">
-          <span>קובץ</span><span>עריכה</span><span>תצוגה</span><span>הוספה</span><span>תוספים</span>
-          <span class="active-menu">🧹 ניקוי משפחתי</span>
+          <span>קובץ</span><span>עריכה</span><span>תוספים</span>
+          <span class="active-menu" data-he="🧹 ניקוי משפחתי" data-en="🧹 Drive & Gmail Cleaner">🧹 ניקוי משפחתי</span>
         </div>
         <div class="mockup-body">
-          <div class="dropdown-list">
-            <div class="dropdown-item focus">
-              <span>1. סרוק כפילויות וקבצים גדולים (קריאה בלבד)</span>
-              <span>👈 לחצו כאן</span>
-            </div>
-            <div class="dropdown-item"><span>2. בודד כפילויות לתיקיית הסגר (ללא מחיקה)</span></div>
-            <div class="dropdown-item"><span>3א. בדיקה יבשה של רעש במייל (ללא מחיקה)</span></div>
-            <div class="dropdown-item"><span>3ב. העבר רעש ישן במייל לאשפה</span></div>
+          <div style="text-align: center;">
+            <span class="running-toast" data-he="⏳ פועל סקריפט... (Running script) — סימן 1 שזה עובד" data-en="⏳ Running script... — Sign 1 that it is active">⏳ פועל סקריפט... (Running script) — סימן 1 שזה עובד</span>
           </div>
-          <div class="tabs-bar">
-            <span class="tab-chip">📊 _סטטוס_ריצה (מוודא 100% השלמה)</span>
-            <span class="tab-chip">📑 כפילויות_זהות</span>
-            <span class="tab-chip">📦 50_הקבצים_הכבדים</span>
-          </div>
+          <table class="mini-table">
+            <thead><tr><th data-he="מדד" data-en="Metric">מדד</th><th data-he="ערך חי (סימן 2 — מתעדכן כל 1,000 קבצים)" data-en="Live Value (Sign 2 — updates every 1,000 files)">ערך חי (סימן 2 — מתעדכן כל 1,000 קבצים)</th></tr></thead>
+            <tbody>
+              <tr><td data-he="סטטוס סריקה" data-en="Scan Status">סטטוס סריקה</td><td><strong>RUNNING (סורק עכשיו... 2,000 קבצים עד כה)</strong></td></tr>
+              <tr><td data-he="כפילויות זהות שנמצאו" data-en="Exact Duplicates Found">כפילויות זהות שנמצאו</td><td data-he="בסיום יופיע כאן המספר + חלון קופץ (סימן 3)" data-en="Final count + popup alert appear when complete (Sign 3)">בסיום יופיע כאן המספר + חלון קופץ (סימן 3)</td></tr>
+            </tbody>
+          </table>
         </div>
-      </div>
-      <div class="card" style="margin-top: 14px;">
-        <p><strong>אם יש לכם דרייב גדול מאוד:</strong> הסקריפט יציג הודעה שהוא ממשיך אוטומטית בעוד דקה כדי לא להיקטע באמצע.</p>
       </div>
     </section>
 
     <!-- Slide 4 -->
     <section class="slide">
-      <span class="badge">שלב 4 מתוך 5</span>
-      <h2>בידוד כפילויות בדרייב וניקוי רעש ישן במייל</h2>
-      <p class="lead">
-        אחרי שהסריקה הסתיימה, אפשר לעשות סדר בשתי לחיצות בטוחות בלי לגעת בזיכרונות.
-      </p>
+      <span class="badge" data-he="שלב 4 מתוך 5" data-en="Step 4 of 5">שלב 4 מתוך 5</span>
+      <h2 data-he="ריכוז כפילויות בתיקיית בדיקה וניקוי רעש במייל" data-en="Gather Duplicates to Review Folder & Clean Gmail Noise">ריכוז כפילויות בתיקיית בדיקה וניקוי רעש במייל</h2>
       <div class="grid-2">
-        <div class="card">
-          <h3>📁 בדרייב: בידוד כפילויות (שלב 2)</h3>
-          <p style="margin-bottom: 10px;">
-            לחצו בתפריט על <strong>"2. בודד כפילויות לתיקיית הסגר"</strong>.
-          </p>
-          <p>
-            הכלי משאיר את העותק המקורי במקום, ומעביר רק את העותק הכפול לתיקייה אחת בשם <strong>_הסגר_כפילויות_לבדיקה</strong>. כל הזזה נרשמת בלשונית השחזור.
-          </p>
+        <div class="mockup">
+          <div class="mockup-bar"><span data-he="בדרייב: שלב 2 בתפריט" data-en="Drive: Menu Step 2">בדרייב: שלב 2 בתפריט</span><span>Google Drive</span></div>
+          <div class="mockup-body">
+            <h3 style="margin-top: 0;" data-he="📁 תיקיית בדיקה לפני מחיקה" data-en="📁 _Duplicates_Review_Before_Delete">📁 תיקיית בדיקה לפני מחיקה</h3>
+            <p style="font-size: 14px; color: var(--muted);" data-he="לחיצה על שלב 2 משאירה את המקור במקומו ומעבירה אך ורק עותקים משוכפלים לתיקייה אחת חדשה בדרייב בשם _כפילויות_לבדיקה_לפני_מחיקה." data-en="Step 2 keeps every original in place and moves only duplicate copies into one Drive folder named _Duplicates_Review_Before_Delete.">
+              לחיצה על שלב 2 משאירה את המקור במקומו ומעבירה אך ורק עותקים משוכפלים לתיקייה אחת חדשה בדרייב בשם <strong>_כפילויות_לבדיקה_לפני_מחיקה</strong>.
+            </p>
+            <span class="callout safe" data-he="שום קובץ לא נמחק בשלב הזה" data-en="Nothing is deleted in this step">שום קובץ לא נמחק בשלב הזה</span>
+          </div>
         </div>
-        <div class="card">
-          <h3>✉️ במייל: ניקוי רעש ישן (שלב 3א ואז 3ב)</h3>
-          <p style="margin-bottom: 10px;">
-            הריצו קודם <strong>"3א. בדיקה יבשה"</strong> כדי לראות דוגמאות של מיילים שיימחקו.
-          </p>
-          <p>
-            הכלי נוגע <strong>רק</strong> במבצעים, התראות רשתות חברתיות וקודי אימות חד פעמיים שעברו חצי שנה ולא סומנו בכוכב. אחר כך אפשר ללחוץ על <strong>3ב</strong> להעברה לאשפה.
-          </p>
+        <div class="mockup">
+          <div class="mockup-bar"><span data-he="במייל: שלבים 3א ואז 3ב" data-en="Gmail: Steps 3a then 3b">במייל: שלבים 3א ואז 3ב</span><span>Gmail</span></div>
+          <div class="mockup-body">
+            <h3 style="margin-top: 0;" data-he="✉️ תצוגה מקדימה ואז ניקוי רעש" data-en="✉️ Preview First, Then Clean">✉️ תצוגה מקדימה ואז ניקוי רעש</h3>
+            <p style="font-size: 14px; color: var(--muted);" data-he="שלב 3א מציג רשימת דוגמאות בלי למחוק כלום. שלב 3ב מעביר לאשפה רק מבצעים וקודי אימות מעל חצי שנה ללא כוכב." data-en="Step 3a previews sample subjects without deleting anything. Step 3b moves only unstarred promos & OTP codes > 6 months to Trash.">
+              שלב 3א מציג רשימת דוגמאות בלי למחוק כלום. שלב 3ב מעביר לאשפה רק מבצעים וקודי אימות מעל חצי שנה ללא כוכב.
+            </p>
+            <span class="callout safe" data-he="הודעות באשפה נשמרות 30 יום" data-en="Trash is recoverable for 30 days">הודעות באשפה נשמרות 30 יום</span>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Slide 5 -->
     <section class="slide">
-      <span class="badge green">שלב 5 מתוך 5 (סיום ושקט שבועי)</span>
-      <h2>מחיקת תיקיית ההסגר והפעלת ניקוי שבועי אוטומטי</h2>
-      <p class="lead">
-        אחרי שהצצתם בתיקיית ההסגר בדרייב וראיתם שהכל שם באמת כפול, אפשר לפנות את המקום ולהפעיל שמירה אוטומטית.
-      </p>
+      <span class="badge green" data-he="שלב 5 מתוך 5 (סיום ושקט שבועי)" data-en="Step 5 of 5 (Trash & Weekly Automation)">שלב 5 מתוך 5 (סיום ושקט שבועי)</span>
+      <h2 data-he="אישור מחיקה כפול והפעלת ניקוי שבועי אוטומטי" data-en="Double-Confirmed Delete & Weekly Auto Maintenance">אישור מחיקה כפול והפעלת ניקוי שבועי אוטומטי</h2>
       <div class="grid-2">
         <div class="mockup">
-          <div class="mockup-bar"><span>שלב 4 בתפריט</span><span>אישור כפול</span></div>
+          <div class="mockup-bar"><span data-he="שלב 4 בתפריט" data-en="Menu Step 4">שלב 4 בתפריט</span><span data-he="חלון אישור כפול" data-en="Double Confirmation">חלון אישור כפול</span></div>
           <div class="mockup-body">
-            <h3 style="margin-top: 0;">🗑️ ריקון תיקיית ההסגר</h3>
-            <p style="font-size: 14px; color: var(--muted);">
-              לחיצה על <strong>"4. רוקן תיקיית הסגר לאשפת הדרייב"</strong> תבקש מכם שני אישורים ברצף ותציג בדיוק כמה קבצים וכמה MB מתפנים.
+            <p style="font-weight: 700; margin-top: 0;" data-he="🗑️ אישור 1 מתוך 2 -> אישור 2 מתוך 2" data-en="🗑️ Confirm 1 of 2 -> Confirm 2 of 2">🗑️ אישור 1 מתוך 2 -> אישור 2 מתוך 2</p>
+            <p style="font-size: 14px; color: var(--muted);" data-he="רק אחרי שהצצתם בתיקיית הכפילויות בדרייב, שלב 4 שואל פעמיים עם מספר הקבצים והנפח ומעביר אותם לאשפת הדרייב." data-en="After checking the review folder in Drive, Step 4 asks twice with the exact count & MB before moving them to Drive Trash.">
+              רק אחרי שהצצתם בתיקיית הכפילויות בדרייב, שלב 4 שואל פעמיים עם מספר הקבצים והנפח ומעביר אותם לאשפת הדרייב.
             </p>
-            <span class="callout safe">נשמר באשפת הדרייב עוד 30 יום</span>
+            <div style="margin-top: 10px;"><span class="fake-btn" style="padding: 6px 14px;" data-he="כן (Yes)" data-en="Yes">כן (Yes)</span></div>
           </div>
         </div>
 
         <div class="mockup">
-          <div class="mockup-bar"><span>שלב 5 בתפריט</span><span>שגר ושכח</span></div>
+          <div class="mockup-bar"><span data-he="שלב 5 בתפריט" data-en="Menu Step 5">שלב 5 בתפריט</span><span data-he="אוטומציה שבועית" data-en="Weekly Auto">אוטומציה שבועית</span></div>
           <div class="mockup-body">
-            <h3 style="margin-top: 0;">🔄 ניקוי שבועי אוטומטי</h3>
-            <p style="font-size: 14px; color: var(--muted);">
-              לחיצה על <strong>"5. הפעל ניקוי והתראה אוטומטית פעם בשבוע"</strong> תנקה רעש ישן במייל בכל יום ראשון ב09:00 ותשלח לכם מייל סיכום קצר.
+            <p style="font-weight: 700; margin-top: 0;" data-he="🔄 ניקוי שבועי בכל יום ראשון ב09:00" data-en="🔄 Weekly Run Every Sunday at 09:00">🔄 ניקוי שבועי בכל יום ראשון ב09:00</p>
+            <p style="font-size: 14px; color: var(--muted);" data-he="מנקה אוטומטית רעש ישן במייל ושולח לכם מייל סיכום קצר. אפשר לבטל בכל רגע בלחיצה על שלב 6." data-en="Automatically trashes old Gmail noise and sends you a short summary email. Disable anytime via Step 6.">
+              מנקה אוטומטית רעש ישן במייל ושולח לכם מייל סיכום קצר. אפשר לבטל בכל רגע בלחיצה על שלב 6.
             </p>
-            <span class="callout safe">אפשר לבטל בכל רגע בשלב 6</span>
+            <span class="callout safe" data-he="אפשר גם להחליף שפה בשלב 7 בתפריט" data-en="Switch HE/EN anytime via Step 7">אפשר גם להחליף שפה בשלב 7 בתפריט</span>
           </div>
         </div>
       </div>
     </section>
 
     <div class="nav-footer">
-      <button class="btn" id="prevBtn" onclick="stepSlide(-1)">→ השלב הקודם</button>
+      <button class="btn" id="prevBtn" onclick="stepSlide(-1)" data-he="→ השלב הקודם" data-en="← Previous">→ השלב הקודם</button>
       <span id="slideCounter" style="font-size: 14px; font-weight: 700; color: var(--muted);">עמוד 1 מתוך 6</span>
-      <button class="btn primary" id="nextBtn" onclick="stepSlide(1)">השלב הבא ←</button>
+      <button class="btn primary" id="nextBtn" onclick="stepSlide(1)" data-he="השלב הבא ←" data-en="Next →">השלב הבא ←</button>
     </div>
 
     <details class="admin-box no-print">
-      <summary>🔧 הוראות חד פעמיות לאלעד בלבד (הכנת קישור ה /copy למשפחה)</summary>
+      <summary>🔧 הוראות חד פעמיות לאלעד בלבד (הכנת קישור /copy נקי ללא נתונים אישיים)</summary>
       <ol style="margin-top: 10px; font-size: 14px; color: var(--muted);">
-        <li>צור גיליון חדש בכתובת <code>sheets.new</code> בחשבון הפרטי שלך, הדבק לתוכו את הקוד מתוך <code>family_drive_gmail_cleaner.gs</code> והפעל את <strong>Drive API (v3)</strong> תחת <strong>Services (+)</strong>.</li>
-        <li>נקה את הגיליון מנתוני הבדיקה האישיים שלך (השאר רק גיליון ריק אחד).</li>
-        <li>לחץ על <strong>Share</strong> ובחר <strong>Anyone with the link -> Viewer</strong> (צופה בלבד).</li>
-        <li>החלף בסוף הקישור את <code>/edit...</code> במילה <code>/copy</code> ושלח למשפחה יחד עם המדריך הזה.</li>
+        <li>צור גיליון חדש וריק בחשבון הפרטי (<code>sheets.new</code>), הדבק את הקוד מתוך <code>family_drive_gmail_cleaner.gs</code> והפעל <strong>Drive API (v3)</strong> תחת <strong>Services (+)</strong>.</li>
+        <li>אל תריץ סריקה אישית על גיליון התבנית הזה (כדי שלא יכיל אף קובץ שלך).</li>
+        <li>לחץ <strong>Share</strong> -> <strong>Anyone with the link -> Viewer</strong>, החלף בסוף הקישור את <code>/edit...</code> ב<code>/copy</code>, ושלח למשפחה.</li>
       </ol>
     </details>
   </main>
 
   <script>
     let current = 0;
+    let lang = 'he';
     const slides = Array.from(document.querySelectorAll('.slide'));
     const pills = Array.from(document.querySelectorAll('.step-pill'));
+
+    function updateCounter() {
+      document.getElementById('slideCounter').textContent =
+        lang === 'he' ? `עמוד ${current + 1} מתוך ${slides.length}` : `Page ${current + 1} of ${slides.length}`;
+    }
 
     function render() {
       slides.forEach((s, i) => s.classList.toggle('active', i === current));
       pills.forEach((p, i) => p.classList.toggle('active', i === current));
-      document.getElementById('slideCounter').textContent = `עמוד ${current + 1} מתוך ${slides.length}`;
+      updateCounter();
       document.getElementById('prevBtn').disabled = current === 0;
       document.getElementById('nextBtn').disabled = current === slides.length - 1;
     }
@@ -567,14 +506,17 @@
       render();
     }
 
-    function stepSlide(delta) {
-      goSlide(current + delta);
-    }
+    function stepSlide(delta) { goSlide(current + delta); }
 
     function toggleViewMode() {
       const isSingle = document.body.dataset.mode === 'single';
       document.body.dataset.mode = isSingle ? 'all' : 'single';
-      document.getElementById('modeBtn').textContent = isSingle ? '🎯 הצג שלב אחד בכל פעם' : '👁 הצג הכל בעמוד אחד';
+      const btn = document.getElementById('modeBtn');
+      if (isSingle) {
+        btn.textContent = lang === 'he' ? '🎯 הצג שלב אחד בכל פעם' : '🎯 Focus One Step';
+      } else {
+        btn.textContent = lang === 'he' ? '👁 הצג הכל בעמוד אחד' : '👁 Show All Steps';
+      }
       document.querySelector('.nav-footer').style.display = isSingle ? 'none' : 'flex';
     }
 
@@ -582,13 +524,30 @@
       const html = document.documentElement;
       const isDark = html.dataset.theme === 'dark';
       html.dataset.theme = isDark ? 'light' : 'dark';
-      document.getElementById('themeBtn').textContent = isDark ? '🌙 מצב לילה' : '☀️ מצב יום';
+      document.getElementById('themeBtn').textContent =
+        isDark ? (lang === 'he' ? '🌙 מצב לילה' : '🌙 Dark Mode') : (lang === 'he' ? '☀️ מצב יום' : '☀️ Light Mode');
+    }
+
+    function toggleLang() {
+      lang = lang === 'he' ? 'en' : 'he';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').textContent = lang === 'he' ? '🇬🇧 English' : '🇮🇱 עברית';
+      document.querySelectorAll('[data-he][data-en]').forEach((el) => {
+        el.textContent = el.getAttribute(lang === 'he' ? 'data-he' : 'data-en');
+      });
+      updateCounter();
     }
 
     document.addEventListener('keydown', (e) => {
       if (document.body.dataset.mode !== 'single') return;
-      if (e.key === 'ArrowLeft') stepSlide(1);
-      if (e.key === 'ArrowRight') stepSlide(-1);
+      if (lang === 'he') {
+        if (e.key === 'ArrowLeft') stepSlide(1);
+        if (e.key === 'ArrowRight') stepSlide(-1);
+      } else {
+        if (e.key === 'ArrowRight') stepSlide(1);
+        if (e.key === 'ArrowLeft') stepSlide(-1);
+      }
     });
 
     render();
