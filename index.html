@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מדריך ניקוי משפחתי לדרייב ולמייל</title>
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #f4f4f0;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-soft: #e8f0fe;
+      --green: #065f46;
+      --green-soft: #dcfce7;
+      --amber: #92400e;
+      --amber-soft: #fef3c7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --mock-chrome: #f1f3f4;
+      --mock-bg: #ffffff;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.07);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-soft: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --primary: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --green: #34d399;
+      --green-soft: rgba(16, 185, 129, 0.18);
+      --amber: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.18);
+      --red: #f87171;
+      --red-soft: rgba(239, 68, 68, 0.18);
+      --mock-chrome: #1f2937;
+      --mock-bg: #0f172a;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.primary {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    .stepper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      justify-content: center;
+    }
+    .step-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .step-pill.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .slide {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    body[data-mode="single"] .slide { display: none; }
+    body[data-mode="single"] .slide.active { display: block; }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .badge.green { background: var(--green-soft); color: var(--green); }
+    .badge.amber { background: var(--amber-soft); color: var(--amber); }
+
+    h1, h2 { margin: 0 0 10px; line-height: 1.3; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 22px; }
+    .lead { color: var(--muted); font-size: 16px; margin: 0 0 20px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 16px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    /* Mockup Browser / Sheet UI */
+    .mockup {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--mock-bg);
+      margin-top: 16px;
+    }
+    .mockup-bar {
+      background: var(--mock-chrome);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; }
+    .dot.r { background: #ef4444; }
+    .dot.y { background: #f59e0b; }
+    .dot.g { background: #22c55e; }
+    .mockup-body { padding: 20px; }
+
+    .fake-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      background: #1a73e8;
+      color: #ffffff;
+      position: relative;
+    }
+    .highlight-ring {
+      outline: 3px solid #ef4444;
+      outline-offset: 4px;
+      box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.16);
+    }
+    .callout {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--red-soft);
+      color: var(--red);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .callout.safe {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .sheet-menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--surface-soft);
+    }
+    .sheet-menu .active-menu {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-weight: 800;
+      border: 2px solid #ef4444;
+    }
+    .dropdown-list {
+      max-width: 390px;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .dropdown-item {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dropdown-item:last-child { border-bottom: none; }
+    .dropdown-item.focus {
+      background: var(--primary-soft);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .tab-chip {
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+    }
+
+    details.admin-box {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+    details.admin-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    @media print {
+      .topbar, .stepper, .nav-footer, .no-print { display: none !important; }
+      body[data-mode="single"] .slide { display: block !important; page-break-inside: avoid; box-shadow: none; }
+      body { background: #ffffff; color: #000000; }
+    }
+  </style>
+</head>
+<body data-mode="single">
+  <header class="topbar">
+    <div class="brand">🧹 מדריך ניקוי משפחתי לדרייב ולמייל</div>
+    <div class="controls">
+      <button class="btn" id="modeBtn" onclick="toggleViewMode()">👁 הצג הכל בעמוד אחד</button>
+      <button class="btn" id="themeBtn" onclick="toggleTheme()">🌙 מצב לילה</button>
+      <button class="btn primary" onclick="window.print()">🖨️ שמור כקובץ PDF לווטסאפ</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="stepper" id="stepper" aria-label="שלבי המדריך">
+      <button class="step-pill active" onclick="goSlide(0)">פתיחה</button>
+      <button class="step-pill" onclick="goSlide(1)">שלב 1: צור עותק</button>
+      <button class="step-pill" onclick="goSlide(2)">שלב 2: אישור גוגל</button>
+      <button class="step-pill" onclick="goSlide(3)">שלב 3: סריקה</button>
+      <button class="step-pill" onclick="goSlide(4)">שלב 4: בידוד ומייל</button>
+      <button class="step-pill" onclick="goSlide(5)">שלב 5: מחיקה ואוטומציה</button>
+    </nav>
+
+    <!-- Slide 0 -->
+    <section class="slide active">
+      <span class="badge green">אפס פחד למחוק זיכרונות</span>
+      <h1>ניקוי כפילויות ורעש במייל ב5 דקות, בלי לגעת בקוד</h1>
+      <p class="lead">
+        הכלי הזה רץ ישירות בתוך גיליון Google Sheets פרטי משלכם. אף אחד אחר במשפחה לא רואה את הקבצים שלכם, ושום תמונה או קובץ חשוב לא נמחק בלי אישור מפורש שלכם.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>🔒 פרטיות מלאה</h3>
+          <p>כל אחד יוצר עותק אישי בחשבון הגוגל שלו. הקבצים והמיילים נשארים רק אצלכם.</p>
+        </div>
+        <div class="card">
+          <h3>🛡️ קודם מבודדים</h3>
+          <p>הכלי מזהה רק קבצים זהים לחלוטין (כפילויות) ומעביר עותק אחד לתיקיית הסגר לבדיקה.</p>
+        </div>
+        <div class="card">
+          <h3>♻️ רשת ביטחון של 30 יום</h3>
+          <p>גם כשמאשרים מחיקה, הקבצים והמיילים עוברים קודם לאשפה ונשמרים שם 30 יום.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 1 -->
+    <section class="slide">
+      <span class="badge">שלב 1 מתוך 5</span>
+      <h2>פותחים את הקישור ולוחצים "צור עותק"</h2>
+      <p class="lead">
+        לוחצים על הקישור שאלעד שלח בקבוצה. ייפתח מסך לבן של גוגל שישאל אם ליצור עותק אישי בגוגל דרייב שלכם.
+      </p>
+      <div class="mockup">
+        <div class="mockup-bar">
+          <span>docs.google.com/spreadsheets/.../copy</span>
+          <div class="dots"><span class="dot g"></span><span class="dot y"></span><span class="dot r"></span></div>
+        </div>
+        <div class="mockup-body" style="text-align: center;">
+          <h3 style="margin-bottom: 6px;">העתקת מסמך</h3>
+          <p style="color: var(--muted); margin-bottom: 18px;">האם ליצור עותק של <strong>"ניקוי משפחתי לדרייב ולמייל"</strong>?</p>
+          <div class="fake-btn highlight-ring">צור עותק (Make a copy)</div>
+          <div><span class="callout">👆 לחצו על הכפתור הכחול הזה</span></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 14px;">
+        <p><strong>טיפ:</strong> אחרי שייפתח הגיליון החדש, חכו כ5 שניות עד שיופיע בראש המסך התפריט <strong>"🧹 ניקוי משפחתי"</strong>.</p>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+      <span class="badge amber">שלב 2 מתוך 5 (חד פעמי, בלי להיבהל)</span>
+      <h2>מסך האזהרה של גוגל: למה הוא מופיע ואיך מאשרים</h2>
+      <p class="lead">
+        בלחיצה הראשונה בתפריט, גוגל תציג אזהרה שנראית קצת מפחידה. זה תקין לגמרי וקורה כי זה כלי פרטי שאלעד כתב למשפחה ולא אפליקציה מחנות גוגל.
+      </p>
+      <div class="grid-3">
+        <div class="mockup">
+          <div class="mockup-bar"><span>מסך א</span><span>אזהרת גוגל</span></div>
+          <div class="mockup-body">
+            <p style="font-weight: 700; margin-top: 0;">⚠️ גוגל לא אימתה את האפליקציה</p>
+            <p style="font-size: 13px; color: var(--muted);">Google hasn't verified this app</p>
+            <div style="margin-top: 14px;">
+              <span style="text-decoration: underline; font-weight: 700; padding: 4px 8px; border-radius: 6px;" class="highlight-ring">מתקדם (Advanced)</span>
+            </div>
+            <div class="callout">1. לחצו על "מתקדם"</div>
+          </div>
+        </div>
+
+        <div class="mockup">
+          <div class="mockup-bar"><span>מסך ב</span><span>בחירת מעבר</span></div>
+          <div class="mockup-body">
+            <p style="font-size: 13px; color: var(--muted); margin-top: 0;">למטה ייפתח קישור נוסף:</p>
+            <div style="margin-top: 12px;">
+              <span style="text-decoration: underline; font-weight: 700; font-size: 13px; padding: 4px 8px; border-radius: 6px; display: inline-block;" class="highlight-ring">עבור אל ניקוי משפחתי (לא בטוח)</span>
+            </div>
+            <div class="callout">2. לחצו על הקישור הזה</div>
+          </div>
+        </div>
+
+        <div class="mockup">
+          <div class="mockup-bar"><span>מסך ג</span><span>אישור סופי</span></div>
+          <div class="mockup-body">
+            <p style="font-size: 13px; color: var(--muted); margin-top: 0;">גוגל תשאל אם לאפשר לגיליון לסרוק את הדרייב והמייל שלכם.</p>
+            <div style="margin-top: 14px;">
+              <span class="fake-btn highlight-ring" style="padding: 7px 16px;">אישור (Allow)</span>
+            </div>
+            <div class="callout safe">3. לחצו "אישור" וזהו</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+      <span class="badge">שלב 3 מתוך 5 (קריאה בלבד)</span>
+      <h2>מריצים סריקה ראשונה ורואים מה תופס מקום</h2>
+      <p class="lead">
+        השלב הזה לא מזיז ולא מוחק שום קובץ. הוא רק בודק את הדרייב ויוצר לכם טבלה מסודרת.
+      </p>
+      <div class="mockup">
+        <div class="mockup-bar">
+          <span>Google Sheets · ניקוי משפחתי לדרייב ולמייל</span>
+          <div class="dots"><span class="dot g"></span><span class="dot y"></span><span class="dot r"></span></div>
+        </div>
+        <div class="sheet-menu">
+          <span>קובץ</span><span>עריכה</span><span>תצוגה</span><span>הוספה</span><span>תוספים</span>
+          <span class="active-menu">🧹 ניקוי משפחתי</span>
+        </div>
+        <div class="mockup-body">
+          <div class="dropdown-list">
+            <div class="dropdown-item focus">
+              <span>1. סרוק כפילויות וקבצים גדולים (קריאה בלבד)</span>
+              <span>👈 לחצו כאן</span>
+            </div>
+            <div class="dropdown-item"><span>2. בודד כפילויות לתיקיית הסגר (ללא מחיקה)</span></div>
+            <div class="dropdown-item"><span>3א. בדיקה יבשה של רעש במייל (ללא מחיקה)</span></div>
+            <div class="dropdown-item"><span>3ב. העבר רעש ישן במייל לאשפה</span></div>
+          </div>
+          <div class="tabs-bar">
+            <span class="tab-chip">📊 _סטטוס_ריצה (מוודא 100% השלמה)</span>
+            <span class="tab-chip">📑 כפילויות_זהות</span>
+            <span class="tab-chip">📦 50_הקבצים_הכבדים</span>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 14px;">
+        <p><strong>אם יש לכם דרייב גדול מאוד:</strong> הסקריפט יציג הודעה שהוא ממשיך אוטומטית בעוד דקה כדי לא להיקטע באמצע.</p>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide">
+      <span class="badge">שלב 4 מתוך 5</span>
+      <h2>בידוד כפילויות בדרייב וניקוי רעש ישן במייל</h2>
+      <p class="lead">
+        אחרי שהסריקה הסתיימה, אפשר לעשות סדר בשתי לחיצות בטוחות בלי לגעת בזיכרונות.
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>📁 בדרייב: בידוד כפילויות (שלב 2)</h3>
+          <p style="margin-bottom: 10px;">
+            לחצו בתפריט על <strong>"2. בודד כפילויות לתיקיית הסגר"</strong>.
+          </p>
+          <p>
+            הכלי משאיר את העותק המקורי במקום, ומעביר רק את העותק הכפול לתיקייה אחת בשם <strong>_הסגר_כפילויות_לבדיקה</strong>. כל הזזה נרשמת בלשונית השחזור.
+          </p>
+        </div>
+        <div class="card">
+          <h3>✉️ במייל: ניקוי רעש ישן (שלב 3א ואז 3ב)</h3>
+          <p style="margin-bottom: 10px;">
+            הריצו קודם <strong>"3א. בדיקה יבשה"</strong> כדי לראות דוגמאות של מיילים שיימחקו.
+          </p>
+          <p>
+            הכלי נוגע <strong>רק</strong> במבצעים, התראות רשתות חברתיות וקודי אימות חד פעמיים שעברו חצי שנה ולא סומנו בכוכב. אחר כך אפשר ללחוץ על <strong>3ב</strong> להעברה לאשפה.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <span class="badge green">שלב 5 מתוך 5 (סיום ושקט שבועי)</span>
+      <h2>מחיקת תיקיית ההסגר והפעלת ניקוי שבועי אוטומטי</h2>
+      <p class="lead">
+        אחרי שהצצתם בתיקיית ההסגר בדרייב וראיתם שהכל שם באמת כפול, אפשר לפנות את המקום ולהפעיל שמירה אוטומטית.
+      </p>
+      <div class="grid-2">
+        <div class="mockup">
+          <div class="mockup-bar"><span>שלב 4 בתפריט</span><span>אישור כפול</span></div>
+          <div class="mockup-body">
+            <h3 style="margin-top: 0;">🗑️ ריקון תיקיית ההסגר</h3>
+            <p style="font-size: 14px; color: var(--muted);">
+              לחיצה על <strong>"4. רוקן תיקיית הסגר לאשפת הדרייב"</strong> תבקש מכם שני אישורים ברצף ותציג בדיוק כמה קבצים וכמה MB מתפנים.
+            </p>
+            <span class="callout safe">נשמר באשפת הדרייב עוד 30 יום</span>
+          </div>
+        </div>
+
+        <div class="mockup">
+          <div class="mockup-bar"><span>שלב 5 בתפריט</span><span>שגר ושכח</span></div>
+          <div class="mockup-body">
+            <h3 style="margin-top: 0;">🔄 ניקוי שבועי אוטומטי</h3>
+            <p style="font-size: 14px; color: var(--muted);">
+              לחיצה על <strong>"5. הפעל ניקוי והתראה אוטומטית פעם בשבוע"</strong> תנקה רעש ישן במייל בכל יום ראשון ב09:00 ותשלח לכם מייל סיכום קצר.
+            </p>
+            <span class="callout safe">אפשר לבטל בכל רגע בשלב 6</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="nav-footer">
+      <button class="btn" id="prevBtn" onclick="stepSlide(-1)">→ השלב הקודם</button>
+      <span id="slideCounter" style="font-size: 14px; font-weight: 700; color: var(--muted);">עמוד 1 מתוך 6</span>
+      <button class="btn primary" id="nextBtn" onclick="stepSlide(1)">השלב הבא ←</button>
+    </div>
+
+    <details class="admin-box no-print">
+      <summary>🔧 הוראות חד פעמיות לאלעד בלבד (הכנת קישור ה /copy למשפחה)</summary>
+      <ol style="margin-top: 10px; font-size: 14px; color: var(--muted);">
+        <li>צור גיליון חדש בכתובת <code>sheets.new</code> בחשבון הפרטי שלך, הדבק לתוכו את הקוד מתוך <code>family_drive_gmail_cleaner.gs</code> והפעל את <strong>Drive API (v3)</strong> תחת <strong>Services (+)</strong>.</li>
+        <li>נקה את הגיליון מנתוני הבדיקה האישיים שלך (השאר רק גיליון ריק אחד).</li>
+        <li>לחץ על <strong>Share</strong> ובחר <strong>Anyone with the link -> Viewer</strong> (צופה בלבד).</li>
+        <li>החלף בסוף הקישור את <code>/edit...</code> במילה <code>/copy</code> ושלח למשפחה יחד עם המדריך הזה.</li>
+      </ol>
+    </details>
+  </main>
+
+  <script>
+    let current = 0;
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const pills = Array.from(document.querySelectorAll('.step-pill'));
+
+    function render() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      pills.forEach((p, i) => p.classList.toggle('active', i === current));
+      document.getElementById('slideCounter').textContent = `עמוד ${current + 1} מתוך ${slides.length}`;
+      document.getElementById('prevBtn').disabled = current === 0;
+      document.getElementById('nextBtn').disabled = current === slides.length - 1;
+    }
+
+    function goSlide(idx) {
+      current = Math.max(0, Math.min(slides.length - 1, idx));
+      if (document.body.dataset.mode !== 'single') {
+        slides[current].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      render();
+    }
+
+    function stepSlide(delta) {
+      goSlide(current + delta);
+    }
+
+    function toggleViewMode() {
+      const isSingle = document.body.dataset.mode === 'single';
+      document.body.dataset.mode = isSingle ? 'all' : 'single';
+      document.getElementById('modeBtn').textContent = isSingle ? '🎯 הצג שלב אחד בכל פעם' : '👁 הצג הכל בעמוד אחד';
+      document.querySelector('.nav-footer').style.display = isSingle ? 'none' : 'flex';
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.dataset.theme === 'dark';
+      html.dataset.theme = isDark ? 'light' : 'dark';
+      document.getElementById('themeBtn').textContent = isDark ? '🌙 מצב לילה' : '☀️ מצב יום';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (document.body.dataset.mode !== 'single') return;
+      if (e.key === 'ArrowLeft') stepSlide(1);
+      if (e.key === 'ArrowRight') stepSlide(-1);
+    });
+
+    render();
+  </script>
+</body>
+</html>
