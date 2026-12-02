@@ -13,7 +13,8 @@ const CONFIG = {
   GMAIL_BATCH_LIMIT: 100,     // כמות שרשורים מקסימלית להרצה (בטיחות)
   TOP_LARGE_FILES: 50,
   MIN_DUPLICATE_BYTES: 100 * 1024, // מתעלם מקבצים זעירים מתחת ל-100KB
-  STATE_KEY: 'FAMILY_CLEANER_SCAN_STATE_V1'
+  STATE_KEY: 'FAMILY_CLEANER_SCAN_STATE_V2',
+  DRIVE_QUERY: "'me' in owners and trashed = false and mimeType != 'application/vnd.google-apps.folder' and mimeType != 'application/vnd.google-apps.shortcut'"
 };
 
 /**
@@ -71,11 +72,12 @@ function RUN_01_scanDriveReport() {
     state = null;
   }
 
-  if (!state || state.status === 'COMPLETE') {
+  if (!state || state.status === 'COMPLETE' || state.query !== CONFIG.DRIVE_QUERY) {
     rawSheet.clearContents();
     rawSheet.appendRow(['id', 'name', 'size', 'md5', 'modifiedTime', 'parents', 'webViewLink']);
     state = {
       status: 'IN_PROGRESS',
+      query: CONFIG.DRIVE_QUERY,
       pageToken: null,
       totalScanned: 0,
       totalBytes: 0,
@@ -97,12 +99,39 @@ function RUN_01_scanDriveReport() {
       break;
     }
 
-    const res = Drive.Files.list({
-      q: "'me' in owners and trashed = false and mimeType != 'application/vnd.google-apps.folder' and mimeType != 'application/vnd.google-apps.shortcut'",
+    const listParams = {
+      q: CONFIG.DRIVE_QUERY,
       fields: 'nextPageToken, files(id, name, size, md5Checksum, modifiedTime, parents, webViewLink)',
-      pageSize: 500,
-      pageToken: pageToken || undefined
-    });
+      pageSize: 500
+    };
+    if (pageToken) {
+      listParams.pageToken = pageToken;
+    }
+
+    let res;
+    try {
+      res = Drive.Files.list(listParams);
+    } catch (err) {
+      // אם pageToken ישן פג תוקף או לא תואם לשאילתה, מאפסים ומתחילים נקי מעמוד 1
+      if (pageToken && String(err.message || err).indexOf('Invalid Value') !== -1) {
+        props.deleteProperty(CONFIG.STATE_KEY);
+        rawSheet.clearContents();
+        rawSheet.appendRow(['id', 'name', 'size', 'md5', 'modifiedTime', 'parents', 'webViewLink']);
+        state = {
+          status: 'IN_PROGRESS',
+          query: CONFIG.DRIVE_QUERY,
+          pageToken: null,
+          totalScanned: 0,
+          totalBytes: 0,
+          startedAt: new Date().toISOString()
+        };
+        pageToken = null;
+        delete listParams.pageToken;
+        res = Drive.Files.list(listParams);
+      } else {
+        throw err;
+      }
+    }
 
     const files = res.files || [];
     for (let i = 0; i < files.length; i++) {
